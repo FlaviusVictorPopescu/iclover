@@ -131,11 +131,18 @@ function Login() {
   return (
     <Div100vh>
       <div className="login uk-cover-container uk-background-secondary uk-flex uk-flex-center uk-flex-middle uk-overflow-hidden uk-light" style={loginStyle}>
+        {/* Background effects */}
+        <div className="login-bg-effects">
+          <div className="effect-orb orb-1" />
+          <div className="effect-orb orb-2" />
+          <div className="effect-orb orb-3" />
+        </div>
+        
         <div className="uk-position-cover uk-overlay-primary" />
         <div className="login-scrollable uk-flex uk-flex-center uk-flex-middle uk-position-z-index">
           <Credits />
 
-          <div className="login-inner uk-width-medium uk-padding-small" data-uk-scrollspy="cls: uk-animation-fade">
+          <div className="login-container">
             <Logo />
 
             <div className="toggle-credits">
@@ -154,20 +161,17 @@ function Login() {
                     type="password"
                     onChange={(e) => setPassword(e.target.value)}
                   />
-                  <div className="uk-margin-small">
-                    <label>
-                      <input
-                        className="uk-checkbox"
-                        type="checkbox"
-                        onChange={(e) => setKeep(e.target.checked)}
-                        checked={keep}
-                      />
-                      {' '}
-                      Keep me logged in
-                    </label>
+                  <div className="login-checkbox">
+                    <input
+                      className="uk-checkbox"
+                      type="checkbox"
+                      onChange={(e) => setKeep(e.target.checked)}
+                      checked={keep}
+                    />
+                    <label>Keep me logged in</label>
                   </div>
                   <div className="uk-margin-bottom">
-                    <button type="submit" className="uk-button uk-button-primary uk-border-pill uk-width-1-1">
+                    <button type="submit" className="login-button">
                       LOG IN
                     </button>
                   </div>
@@ -213,7 +217,7 @@ function Login() {
                   onChange={(e) => setRegisterRepeatPassword(e.target.value)}
                 />
                 <div className="uk-margin-bottom">
-                  <button type="submit" className="uk-button uk-button-primary uk-border-pill uk-width-1-1">
+                  <button type="submit" className="login-button">
                     REGISTER
                   </button>
                 </div>
@@ -222,13 +226,13 @@ function Login() {
               <form className="toggle-password" hidden>
                 <Input icon="mail" placeholder="Email" type="email" />
                 <div className="uk-margin-bottom">
-                  <button type="submit" className="uk-button uk-button-primary uk-border-pill uk-width-1-1">
+                  <button type="submit" className="login-button">
                     SEND CODE
                   </button>
                 </div>
               </form>
 
-              <div>
+              <div className="login-toggle">
                 <div className="uk-text-center">
                   <a
                     className="uk-link-reset uk-text-small toggle-class"
